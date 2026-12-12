@@ -95,4 +95,31 @@ python src/matched_ab_study.py --out runs/matched-ab --samples 512 --batch 512
 python src/matched_ab_study.py --out runs/matched-ab-otcfm --checkpoint-dir fm-checkpoints --device cuda --samples 32 --batch 8
 ```
 
-本次结果来自合成速度场。本机缺少匹配的 OT-CFM 权重和 FID 资产，PyTorch 未识别到 CUDA，CIFAR-10 的生成质量和 GPU 延迟仍待评测。
+以上表格记录合成速度场的数值对照。真实模型使用下述独立流程。
+
+## 真实 OT-CFM 的运行入口
+
+小面板可先使用 CPU 核对原表。此命令对同一组初始噪声运行 54 个动作，即 RK2、AB3、AB2 各 18 条路线，并保存每个动作的特征分数。16 张图仅用于检查真实权重、像素转换、FID 特征和查询路径。
+
+```bash
+python src/matched_ab_otcfm.py screen --out fm-checkpoints/matched-ab-real-screen --device cpu \
+  --no-download --panel-n 16 --batch 4 --chunk 4 --threads 8 --refine-per-family 0 --numeric-n 0
+```
+
+正式流程在有 CUDA 的环境运行。可按下列命令分阶段执行，也可以用 `run` 一次依次完成。恢复同一个输出目录时使用相同参数。需要改面板规模、设备或候选预算时启用新的输出目录。
+
+```bash
+python src/matched_ab_otcfm.py screen --out runs/matched-ab-formal --device cuda
+python src/matched_ab_otcfm.py calibrate --out runs/matched-ab-formal --device cuda
+python src/matched_ab_otcfm.py confirm --out runs/matched-ab-formal --device cuda
+```
+
+- `screen` 写出原路线表的 `original_grid.csv`。每个完成的批次同步保存特征和进度。
+- `calibrate` 从同一原表出发，为 RK2 和 AB3 各搜索相同数量的局部邻点，再用独立的校准选择面板选定固定路线、各族路由、只选算法、联合路由和对照。候选和参数记录在 `selection.json`。
+- `confirm` 在独立噪声上执行选定动作。保存实际 FID、各动作计数、终点 RMS 的配对记录和交替顺序的配对耗时。默认每个正式测试种子生成 50,000 张。
+
+冒烟命令复用相同代码路径，并明确将输出标记为合成特征距离。它检查了细化、路由训练、路由用量打乱、独立生成和计时流程。
+
+```bash
+python src/matched_ab_otcfm.py smoke --out runs/matched-ab-smoke
+```

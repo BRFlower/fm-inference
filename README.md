@@ -107,7 +107,7 @@ python src/stage_point_study.py --out runs/stage-points --samples 192 --referenc
 
 完成一次性选路对照后，可以进一步测试在第 5 次查询到达 $u$ 时，只切换最后一段的求解方法。两条分支共用前五次查询和第六次查询的时间，便于单独判断晚期切换的价值。
 
-正式 OT-CFM 的网格搜索、跨方法路由和 FID 复核尚待运行。 [评估细节与结果记录](experiments/matched-ab/README.md)
+真实模型流程使用 `src/matched_ab_otcfm.py`。它支持分阶段运行原表筛选、细化与路由校准、独立 FID 确认，并在每个完整批次保存候选评估进度。合成冒烟测试用于核对流程。 [正式运行命令与评估细节](experiments/matched-ab/README.md)
 
 ```bash
 python src/matched_ab_study.py --out runs/matched-ab --samples 512 --batch 512
