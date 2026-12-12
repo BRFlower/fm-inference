@@ -93,6 +93,16 @@ python src/stage_point_study.py --out runs/stage-points --samples 192 --referenc
 
 每轮保留候选网格、样本与种子编号、检查点哈希、参考设置、配对损失、策略分配、查询计数和计时明细。先在小面板筛选，冻结候选与指标后再扩大独立评测。正式 FID 复核沿用相同 CIFAR-10 参考统计和图像处理，报告配对差值及其在多个独立噪声面板上的波动。
 
+## 6. 相同查询时间下的 RK2 与 Adams–Bashforth
+
+复用前三次查询和原有 18 条路线的全部查询时间，把后半程的 RK2 换成变步长 AB2，或用 AB2 启动后接 AB3。先按同一条路线做配对，再让每种方法从同一张表中选固定路线并训练逐样本选择器。三种方法均为每样本 6 NFE。
+
+在三个合成速度场的独立测试中，快速转向场的调优 AB3 比同路线 RK2 降低约 23% 的平均终点 RMS，另外两个场仍由调优后的 RK2 胜出。AB3 的逐样本选路只在平滑场略优于自身固定路线。正式 OT-CFM 的 FID 和 GPU 延迟仍待评测。 [完整实验报告](experiments/matched-ab/README.md) · [配对结果](experiments/matched-ab/synthetic/policy_metrics.csv)
+
+```bash
+python src/matched_ab_study.py --out runs/matched-ab --samples 512 --batch 512
+```
+
 ## CIFAR-10 推理实验的运行与数据
 
 从项目根目录运行。建议使用 Python 3.11，正式实验使用支持 CUDA 的 PyTorch。原评测环境为 H100、FP32、PyTorch 2.6.0+cu124。首次正式运行会下载公开发布的 OT-CFM 权重与 FID 评估资源。
