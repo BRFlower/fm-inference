@@ -1,6 +1,6 @@
 # Flow Matching 推理实验
 
-实验使用预训练的 CIFAR-10 OT-CFM 速度场 `vθ(x,t)`，固定模型权重，调整生成阶段从噪声到图像的 ODE 积分过程。NFE 指每张图调用速度网络的次数，FID 衡量生成样本与真实样本的特征分布差异。以下三个阶段分别实现了逐样本路线选择、固定求解器调参和跨预算混合。
+实验使用预训练的 CIFAR-10 OT-CFM 速度场 `vθ(x,t)`，固定模型权重，调整生成阶段从噪声到图像的 ODE 积分过程。NFE 指每张图调用速度网络的次数，FID 衡量生成样本与真实 CIFAR-10 训练集的特征分布差异。前三个实验比较逐样本路由、固定求解器和跨预算混合。后续阶段点实验用终点 RMS 衡量数值误差，研究能否复用已有速度评估。
 
 ## 1. 逐样本 RK2 路由
 
@@ -13,7 +13,7 @@ k_1=v_\theta(x,t),\qquad k_2=v_\theta(x+ahk_1,t+ah),\qquad
 x_{\mathrm{next}}=x+h\left[k_1+\frac{k_2-k_1}{2a}\right].
 $$
 
-$a=0.5$ 对应 midpoint。校准时，对同一批噪声预计算 18 条候选路线的 Inception 特征，用各样本的路线概率加权得到特征均值与协方差，再用可微 FID 校准选择器。独立评测时实际执行选中的路线，同一批内的样本可以使用不同时间标签。实现了最佳固定路线、只学全局比例的混合、只用端点漂移的选择器，以及保持路线计数的批内打乱对照。
+$a=0.5$ 对应中点法。校准时，对同一批噪声预计算 18 条候选路线的 Inception 特征，按固定路线的校准 FID 筛出子集，并保留历史固定路线。选择器用各样本的路线概率加权得到特征均值与协方差，再用可微 FID 学习路线分配。独立评测时实际执行选中的路线，同一批内的样本可以使用不同时间标签。实现了最佳固定路线、只学全局比例的混合、只用端点漂移的选择器，以及保持路线计数的批内打乱对照。
 
 代码见 [midpoint_router.py](src/midpoint_router.py)。`route_prefix` 提取信号，`train_snapshots` 校准选择器，`routed_sample` 执行逐样本采样。
 
@@ -29,9 +29,22 @@ $a=0.5$ 对应 midpoint。校准时，对同一批噪声预计算 18 条候选�
 
 校准与选择各用 4096 个噪声，之后使用新的 10,000 个噪声筛选、再用新的 50,000 个噪声复核入围配置。正式采样按比例确定各路线样本数，随机分配后按路线批量生成。记录实际平均 NFE、FID、分组生成耗时和单路线配对计时的加权估计。代码见 [midpoint_crossbudget.py](src/midpoint_crossbudget.py)。
 
-## 运行与数据
+## 4. RK2 阶段点与历史速度复用
 
-从解压后的目录运行。建议使用 Python 3.11，正式实验使用支持 CUDA 的 PyTorch。原评测环境为 H100、FP32、PyTorch 2.6.0+cu124。首次正式运行会下载公开发布的 OT-CFM 权重与 FID 评估资源。
+- **固定查询时间和更新权重，只替换阶段状态。** 在 18 条原始路线和三个合成速度场上，比较普通 RK2、历史状态预测和高精度参考阶段点。阶段状态更接近真实轨迹时，最终的积分误差可能变大，因为阶段预测偏差和积分公式误差可能部分抵消。高精度阶段点只用于离线诊断。
+- **用历史速度省一次查询。** 在第二段采用中点法的 10 条路线中，用上段平均速度预测阶段点，省去第二段起点的速度查询。和同路线的 6 NFE 方案相比，5 NFE 在两个合成场上降低了终点误差中位数，在第三个场上误差增大。OT-CFM 数值误差、CIFAR-10 FID 和 GPU 耗时仍待实测。
+
+CPU 复现命令如下。输出目录需为新路径。
+
+```bash
+python src/stage_point_study.py --out runs/stage-points --samples 192 --reference-steps 96
+```
+
+[实验报告与 OT-CFM 试跑命令](experiments/stage-points/README.md) · [结果汇总](experiments/stage-points/synthetic/summary.csv) · [局部配对记录](experiments/stage-points/synthetic/local.csv.gz) · [全程配对记录](experiments/stage-points/synthetic/full.csv.gz)
+
+## CIFAR-10 推理实验的运行与数据
+
+从项目根目录运行。建议使用 Python 3.11，正式实验使用支持 CUDA 的 PyTorch。原评测环境为 H100、FP32、PyTorch 2.6.0+cu124。首次正式运行会下载公开发布的 OT-CFM 权重与 FID 评估资源。
 
 ```bash
 python -m pip install -r src/requirements.txt
