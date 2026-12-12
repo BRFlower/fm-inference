@@ -97,7 +97,17 @@ python src/stage_point_study.py --out runs/stage-points --samples 192 --referenc
 
 复用前三次查询和原有 18 条路线的全部查询时间，把后半程的 RK2 换成变步长 AB2，或用 AB2 启动后接 AB3。先按同一条路线做配对，再让每种方法从同一张表中选固定路线并训练逐样本选择器。三种方法均为每样本 6 NFE。
 
-在三个合成速度场的独立测试中，快速转向场的调优 AB3 比同路线 RK2 降低约 23% 的平均终点 RMS，另外两个场仍由调优后的 RK2 胜出。AB3 的逐样本选路只在平滑场略优于自身固定路线。正式 OT-CFM 的 FID 和 GPU 延迟仍待评测。 [完整实验报告](experiments/matched-ab/README.md) · [配对结果](experiments/matched-ab/synthetic/policy_metrics.csv)
+三个二维合成速度场用于诊断数值行为。快速转向场的调优 AB3 比同路线 RK2 降低约 23% 的平均终点 RMS，其中末段误差抵消了部分先前误差。另两个场由调优后的 RK2 胜出。这些现象为真实模型的对照设计提供依据。 [完整实验报告](experiments/matched-ab/README.md) · [合成场配对结果](experiments/matched-ab/synthetic/policy_metrics.csv)
+
+### 真实 OT-CFM 的网格搜索与路由计划
+
+1. **先做相同路线的配对。** 固定原 CIFAR-10 OT-CFM 权重、前三次查询和 $t_1$，从原 18 条路线出发，在相同噪声、相同查询时间下比较 6 NFE RK2 与 AB2 启动的 AB3，并保留 AB2 分析阶数的影响。
+2. **各自调优，再比较求解器。** 沿用项目的网格筛选、独立复选和确认流程，在相同离线网络调用上限下，为 RK 和 AB 分别找最佳固定路线，并用原项目的可微 FID 目标训练各自的逐样本路由。需要扩网格时，给两类方法相同的时间范围和搜索机会，保留原表作为共同基线。
+3. **让路由器同时选择方法和路线。** 在第 3 次查询后，从「求解器、路线」联合候选中选一个执行，每张图仍为 6 NFE。主实验沿用可微 FID 校准，第 5 节的损失预测作为训练目标的对照。比较只选方法、只在同一方法内选路线、联合选择，以及保持每个候选计数的批内打乱。使用独立噪声报告 CIFAR-10 FID、终点 RMS 和实际 GPU 延迟，分别判断求解器收益、路由收益和跨方法选择收益。
+
+完成一次性选路对照后，可以进一步测试在第 5 次查询到达 $u$ 时，只切换最后一段的求解方法。两条分支共用前五次查询和第六次查询的时间，便于单独判断晚期切换的价值。
+
+正式 OT-CFM 的网格搜索、跨方法路由和 FID 复核尚待运行。 [评估细节与结果记录](experiments/matched-ab/README.md)
 
 ```bash
 python src/matched_ab_study.py --out runs/matched-ab --samples 512 --batch 512
