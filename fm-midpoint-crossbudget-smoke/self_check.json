@@ -1,0 +1,6 @@
+{
+  "gradient": true,
+  "fixed_moments": true,
+  "mixture_cost_constraints": true,
+  "balanced_assignment": true
+}

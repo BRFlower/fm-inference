@@ -1,0 +1,9 @@
+torch>=2.5
+torchvision
+numpy>=1.24
+scipy>=1.10
+pillow
+requests
+tqdm
+# clean-fid==0.1.35 Python package and license are already bundled.
+matplotlib>=3.6

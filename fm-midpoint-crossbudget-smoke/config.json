@@ -1,0 +1,199 @@
+{
+  "version": "midpoint-crossbudget-v8.2",
+  "sources": {
+    "mode": "synthetic smoke test"
+  },
+  "checkpoint": {},
+  "fid_protocol": {
+    "metric": "synthetic_smoke_distance_NOT_FID",
+    "feature_dim": 12
+  },
+  "primitives": [
+    {
+      "name": "fixed5",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 5,
+      "grid": [
+        0.0,
+        0.4,
+        1.0
+      ],
+      "orders": [
+        3,
+        2
+      ],
+      "coefficients": [
+        0.0,
+        0.825
+      ]
+    },
+    {
+      "name": "fixed6",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 6,
+      "grid": [
+        0.0,
+        0.366,
+        0.88,
+        1.0
+      ],
+      "orders": [
+        2,
+        2,
+        2
+      ],
+      "coefficients": [
+        0.5,
+        0.5,
+        0.825
+      ]
+    },
+    {
+      "name": "fixed7",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 7,
+      "grid": [
+        0.0,
+        0.366,
+        0.84,
+        1.0
+      ],
+      "orders": [
+        3,
+        2,
+        2
+      ],
+      "coefficients": [
+        0.0,
+        0.5,
+        0.825
+      ]
+    },
+    {
+      "name": "fixed8",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 8,
+      "grid": [
+        0.0,
+        0.366,
+        0.9,
+        1.0
+      ],
+      "orders": [
+        3,
+        3,
+        2
+      ],
+      "coefficients": [
+        0.0,
+        0.0,
+        0.825
+      ]
+    },
+    {
+      "name": "route1",
+      "kind": "fixed",
+      "nfe": 6,
+      "route": 1,
+      "t1": 0.366
+    },
+    {
+      "name": "route13",
+      "kind": "fixed",
+      "nfe": 6,
+      "route": 13,
+      "t1": 0.366
+    },
+    {
+      "name": "route17",
+      "kind": "fixed",
+      "nfe": 6,
+      "route": 17,
+      "t1": 0.366
+    }
+  ],
+  "router": {
+    "name": "router_6",
+    "kind": "router",
+    "nfe": 6,
+    "shortlist": [
+      1,
+      13
+    ],
+    "dims": [
+      3
+    ],
+    "mean": [
+      0.05
+    ],
+    "std": [
+      0.05
+    ],
+    "weight": [
+      [
+        1.0,
+        -1.0
+      ]
+    ],
+    "bias": [
+      0.0,
+      0.0
+    ],
+    "assignment": "argmax",
+    "shift": 0,
+    "t1": 0.366
+  },
+  "historical_mixture_weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.5,
+    0.0
+  ],
+  "budgets": [
+    5.8,
+    5.9,
+    6.0,
+    6.025,
+    6.05,
+    6.075,
+    6.1,
+    6.15,
+    6.2,
+    6.3,
+    6.5,
+    7.0
+  ],
+  "train_seed": 202695,
+  "select_seed": 202696,
+  "pilot_seed": 202697,
+  "full_seed": 202698,
+  "timing_seed": 202699,
+  "train_n": 40,
+  "select_n": 40,
+  "pilot_n": 40,
+  "full_n": 80,
+  "timing_blocks": 2,
+  "assignment_seeds": [
+    921,
+    922,
+    923,
+    924
+  ],
+  "runtime": {
+    "torch": "2.7.1+cu118",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "gpu": null,
+    "dtype": "fp32",
+    "fid_batch": 8,
+    "chunk": 8,
+    "warmup": true
+  }
+}

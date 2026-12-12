@@ -1,0 +1,12 @@
+{
+  "fid": 1.35239034871279,
+  "fid_n": 40,
+  "fid_seed": 202696,
+  "total_generation_nfe": 240,
+  "warmup_generation_nfe": 48,
+  "generation_seconds": 0.01616729993838817,
+  "generation_ms_per_image": 0.4041824984597042,
+  "feature_seconds": 0.008281499962322414,
+  "fid_statistics_seconds": 0.0006707000429742038,
+  "total_seconds": 0.03327830001944676
+}

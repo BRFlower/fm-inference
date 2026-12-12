@@ -1,0 +1,67 @@
+{
+  "router": {
+    "name": "router_6",
+    "kind": "router",
+    "nfe": 6,
+    "method_id": "232e77ea0c1e82024f82b1ec",
+    "fid": 1.335881878411718,
+    "fid_n": 80,
+    "fid_seed": 202698,
+    "total_generation_nfe": 480,
+    "warmup_generation_nfe": 48,
+    "generation_seconds": 0.044849099998828024,
+    "generation_ms_per_image": 0.5606137499853503,
+    "feature_seconds": 0.013337900047190487,
+    "fid_statistics_seconds": 0.000720399955753237,
+    "total_seconds": 0.07091619999846444,
+    "block_fids": [
+      1.3355389703675162,
+      1.3355160825857024,
+      1.3486854613217396,
+      1.3438400434257238,
+      1.3459071632949233
+    ]
+  },
+  "mixtures": [
+    {
+      "name": "mix_6",
+      "budget": 6.0,
+      "fid": 1.3006820319528485,
+      "fid_n": 80,
+      "seed": 202698,
+      "assignment_seed": 924,
+      "realized_average_nfe": 5.0,
+      "network_calls": 400,
+      "warmup_network_calls": 40,
+      "generation_seconds": 0.030792800069320947,
+      "generation_ms_per_image": 0.38491000086651184,
+      "feature_seconds": 0.017766499891877174,
+      "fid_seconds": 0.0008567000040784478,
+      "counts": [
+        80,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "block_fids": [
+        1.300243549038986,
+        1.3018275886762714,
+        1.3132504368988545,
+        1.3084654295821077,
+        1.3106232686144417
+      ]
+    }
+  ]
+}

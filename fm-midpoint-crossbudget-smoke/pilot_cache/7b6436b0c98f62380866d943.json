@@ -1,0 +1,33 @@
+{
+  "name": "mix_5.8",
+  "budget": 5.8,
+  "fid": 1.300723027735852,
+  "fid_n": 40,
+  "seed": 202697,
+  "assignment_seed": 923,
+  "realized_average_nfe": 5.0,
+  "network_calls": 200,
+  "warmup_network_calls": 40,
+  "generation_seconds": 0.008954400022048503,
+  "generation_ms_per_image": 0.22386000055121258,
+  "feature_seconds": 0.0059733999078162014,
+  "fid_seconds": 0.0006422000005841255,
+  "counts": [
+    40,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "weights": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}
