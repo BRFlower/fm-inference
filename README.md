@@ -109,6 +109,8 @@ python src/stage_point_study.py --out runs/stage-points --samples 192 --referenc
 
 真实模型流程使用 `src/matched_ab_otcfm.py`。它支持分阶段运行原表筛选、细化与路由校准、独立 FID 确认，并在每个完整批次保存候选评估进度。合成冒烟测试用于核对流程。 [正式运行命令与评估细节](experiments/matched-ab/README.md)
 
+冻结路线的真实模型评测已完成 256 张 FID、32 张配对 RMS 和 6 组随机图片。相对同批均匀 Euler-6，RK2 的 FID 从 107.48 降到 96.64。AB3 的 5 次版本相比 6 次版本平均 RMS 只升约 1.4%，FID 升 2.59。 [同预算结果、样图与复现命令](experiments/matched-ab/README.md#真实-ot-cfm-的论文基线与-5-次查询对照)
+
 ```bash
 python src/matched_ab_study.py --out runs/matched-ab --samples 512 --batch 512
 ```
