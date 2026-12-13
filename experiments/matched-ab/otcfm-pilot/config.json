@@ -1,0 +1,484 @@
+{
+  "version": "matched-ab-otcfm-v1",
+  "smoke": false,
+  "sources": {
+    "v4_sha256": "7fa05c2a0dd2dd269671a793858141dc1bde7ee191cc9bd4a8725891c82c74fb",
+    "router_sha256": "bb09b43bce33f6d20d62072e8c6406f2948dd0525de36dabcc56b3c0461bf574"
+  },
+  "checkpoint": {
+    "model": "otcfm",
+    "checkpoint_url": "https://github.com/atong01/conditional-flow-matching/releases/download/1.0.4/otcfm_cifar10_weights_step_400000.pt",
+    "checkpoint_sha256": "0b611e0707f75a336d22a6bec1fbafb9597f0a7966d9071ecfc293ecd0575534",
+    "parameters": 35746307
+  },
+  "fid_protocol": {
+    "metric": "FID",
+    "clean_fid_version": "0.1.35",
+    "mode": "legacy_tensorflow",
+    "dataset": "cifar10",
+    "split": "train",
+    "resolution": 32,
+    "feature_dim": 2048,
+    "pixel_conversion": "clip(x*127.5+128,0,255).uint8; identical to TorchCFM official evaluation",
+    "distance_impl": "symmetric PSD eigendecomposition of Gaussian Frechet distance with unbiased sample covariance",
+    "weights_url": "https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/inception-2015-12-05.pt",
+    "stats_url": "https://www.cs.cmu.edu/~clean-fid/stats/cifar10_legacy_tensorflow_train_32.npz",
+    "weights_sha256": "f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4",
+    "stats_sha256": "8e2ddeabe3515e74058f52218e93f0c87adb935cd1352f4cff883bac0c4eaa9a",
+    "stats_source": "official_cleanfid_reference"
+  },
+  "device": "cpu",
+  "torch": "2.5.1",
+  "batch": 4,
+  "chunk": 4,
+  "threads": 8,
+  "t1": 0.3660056410569121,
+  "actions": [
+    {
+      "method": "rk2",
+      "route": [
+        0.76,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.76,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.76,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.76,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.82,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.82,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.82,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.82,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.88,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.88,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.88,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.88,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.92,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.92,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.92,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.92,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.88,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "method": "rk2",
+      "route": [
+        0.88,
+        0.5,
+        0.825
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.76,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.76,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.76,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.76,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.82,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.82,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.82,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.82,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.88,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.88,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.88,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.88,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.92,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.92,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.92,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.92,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.88,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "method": "ab3",
+      "route": [
+        0.88,
+        0.5,
+        0.825
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.76,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.76,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.76,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.76,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.82,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.82,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.82,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.82,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.88,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.88,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.88,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.88,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.92,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.92,
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.92,
+        0.65,
+        0.75
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.92,
+        0.65,
+        0.85
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.88,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "method": "ab2",
+      "route": [
+        0.88,
+        0.5,
+        0.825
+      ]
+    }
+  ],
+  "train_seed": 202751,
+  "selection_seed": 202752,
+  "test_seeds": [
+    202753,
+    202754
+  ],
+  "timing_seed": 202755,
+  "panel_n": 16,
+  "confirm_n": 50000,
+  "refine_per_family": 0,
+  "shortlist": 5,
+  "numeric_n": 0,
+  "reference_steps": 64,
+  "timing_blocks": 20
+}

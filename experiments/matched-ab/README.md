@@ -97,6 +97,28 @@ python src/matched_ab_study.py --out runs/matched-ab-otcfm --checkpoint-dir fm-c
 
 以上表格记录合成速度场的数值对照。真实模型使用下述独立流程。
 
+## 真实 OT-CFM 小样本结果
+
+原始模型、Inception 特征权重和 CIFAR-10 参考统计均通过归档哈希校验。正式筛选入口已在 CPU 上对 16 个共同噪声完成 54 个候选，每个候选用 6 NFE。离线复用前缀后，共进行 2,640 次按样本计的网络评估，用时约 461 秒。
+
+| 路线 $(u,a,b)$ | RK2 FID | AB2 FID | AB3 FID |
+|---|---:|---:|---:|
+| 历史路线 $(0.88,0.50,0.825)$ | **248.739** | 252.057 | 253.451 |
+| 本轮 RK2 最低分路线 $(0.76,0.50,0.85)$ | **248.295** | 254.207 | 253.408 |
+| 本轮 AB 最低分路线 $(0.92,0.65,0.75)$ | 250.642 | **246.978** | 246.994 |
+
+AB2 和 AB3 在相同的 5 条配对路线上优于 RK2，5 条路线的 $a$ 都为 0.65。这是同一小面板上的网格筛选结果。各方法的最低分来自该面板选优，仍需在新噪声上复测。 [运行配置](otcfm-pilot/config.json) · [全部候选分数](otcfm-pilot/original_grid.csv) · [运行计数](otcfm-pilot/progress.json)
+
+取该面板前 4 个噪声，以相同模型的 32 步 RK4 终点为参考，补测三条路线的终点 RMS。三种候选仍然各用 6 NFE。
+
+| 路线 $(u,a,b)$ | RK2 RMS | AB2 RMS | AB3 RMS |
+|---|---:|---:|---:|
+| $(0.88,0.50,0.825)$ | 0.11174 | **0.08619** | 0.09097 |
+| $(0.76,0.50,0.85)$ | 0.10884 | **0.09186** | 0.09764 |
+| $(0.92,0.65,0.75)$ | 0.11638 | **0.08372** | 0.08407 |
+
+这 4 个噪声上，两种 AB 在三条路线的终点 RMS 都低于 RK2。将参考换成 16 步 RK4，平均 RMS 的排序一致。历史路线上的 FID 和 RMS 排名出现反转，说明后续要在独立噪声上分别评估两种指标。 [配对误差](otcfm-pilot/numeric_spotcheck.csv) · [参考积分设置](otcfm-pilot/numeric_spotcheck_config.json)
+
 ## 真实 OT-CFM 的运行入口
 
 小面板可先使用 CPU 核对原表。此命令对同一组初始噪声运行 54 个动作，即 RK2、AB3、AB2 各 18 条路线，并保存每个动作的特征分数。16 张图仅用于检查真实权重、像素转换、FID 特征和查询路径。
@@ -123,3 +145,18 @@ python src/matched_ab_otcfm.py confirm --out runs/matched-ab-formal --device cud
 ```bash
 python src/matched_ab_otcfm.py smoke --out runs/matched-ab-smoke
 ```
+
+## 真实 OT-CFM 的论文基线与 5 次查询对照
+
+使用原始 OT-CFM 400k EMA 权重和归档的 Clean-FID 协议。RK2 冻结为原表路线 1，AB2、AB3 冻结为原表路线 14。它们来自先前 16 张图的筛选，扩大评测使用新的初始噪声。同时运行路线 14 上的 RK2，隔离在相同六个查询时间下更换更新公式的影响。
+
+论文第 5.3 节图 3 用等步长 Euler 测 FID 随 NFE 变化，表 5 给出了 100、1000 次 Euler 和较高平均 NFE 的 DOPRI5。这里沿用作者公开模型和像素处理，在同批噪声重新测均匀 Euler-6。论文表中没有精确的 6 NFE 数字，新结果也使用不同于论文大面板的样本数。 [论文第 5.3 节](https://arxiv.org/html/2302.00482#S5.SS3) · [作者的 FID 评估脚本](https://github.com/atong01/conditional-flow-matching/blob/main/examples/images/cifar10/compute_fid.py)
+
+**5 NFE 版本**复用 AB6 的前五次查询和状态。到达 $u$ 后，从接受节点的历史速度直接外推到 $1$，省去 $r=u+b(1-u)$ 处的查询。AB2 用最近两个速度，AB3 仍用 AB2 启动，后续用最近三个速度。删掉第六次查询后，$b$ 对输出无影响。比较 5 和 6 次时，对每张图使用同一初始噪声、相同的前五次计算和同一评估协议。
+
+```bash
+python src/matched_ab_comparison.py --out runs/matched-ab-comparison --no-download \
+  --samples 256 --rms-samples 32 --batch 8 --threads 8
+```
+
+256 张图用于 FID，并分别复算两个 128 张子面板。前 32 个噪声用于配对终点 RMS，参考为 32 步 RK4，另用 16 步 RK4 检查参考差异。固定随机种子选 6 个噪声做并排图，所有列使用相同噪声，显示原生 32×32 像素的最近邻放大图。运行记录逐批保存，可用同一命令继续。
