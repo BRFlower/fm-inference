@@ -1,3 +1,5 @@
 __pycache__/
 /fm-checkpoints/
 /runs/matched-ab-comparison/
+/runs/matched-rk-controls/
+/runs/matched-rk2-50k/

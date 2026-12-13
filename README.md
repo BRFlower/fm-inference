@@ -111,6 +111,8 @@ python src/stage_point_study.py --out runs/stage-points --samples 192 --referenc
 
 冻结路线的真实模型评测已完成 256 张 FID、32 张配对 RMS 和 6 组随机图片。相对同批均匀 Euler-6，RK2 的 FID 从 107.48 降到 96.64。AB3 的 5 次版本相比 6 次版本平均 RMS 只升约 1.4%，FID 升 2.59。 [同预算结果、样图与复现命令](experiments/matched-ab/README.md#真实-ot-cfm-的论文基线与-5-次查询对照)
 
+补充对照复用同一批 256 个噪声。5 次 RK3 + RK2 的 FID 为 98.30，低于 AB3-5 的 101.05，AB3-5 的终点 RMS 更小。路线 1 的 6 次 RK2 正在扩展到 50,000 张。 [完整评测与 RK3 对照](experiments/matched-ab/README.md#rk2-完整评测与-rk3-补充对照)
+
 ```bash
 python src/matched_ab_study.py --out runs/matched-ab --samples 512 --batch 512
 ```

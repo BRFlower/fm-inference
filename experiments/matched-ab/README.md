@@ -182,3 +182,32 @@ python src/matched_ab_comparison.py --out runs/matched-ab-comparison --no-downlo
 ![同一噪声生成的 RK 和 AB 样例](otcfm-comparison/paired_images.png)
 
 六个随机噪声对应的主体和构图大体一致。第 123 张的车身与第 152 张的飞机轮廓在 Euler 列更淡。RK2 与 AB 在局部边缘、阴影和颜色深浅上可见差别。AB3 的 5 次与 6 次样例肉眼很接近。在 0–255 的 8 位像素尺度上，这六组的 AB3 五次版与六次版平均绝对差约 **0.47**，AB3 和同路线 RK2 的六次版相差约 **4.18**。这些数值描述随机样例的可见变化，整批质量用上述 FID 对照。 [随机噪声编号](otcfm-comparison/picture_indices.json)
+
+### RK2 完整评测与 RK3 补充对照
+
+完整评测将路线 1 的六次 RK2 扩展到 50,000 张生成图，使用同一 CIFAR-10 真实参考统计。复用上面 256 张已经计算过的 Inception 特征，并保持原生成器、噪声顺序和批大小。之后每批生成都保存特征和完成位置。归档中的 50k 固定 RK2 FID **8.541** 来自另一组时间节点和阶段位置，路线 1 和路线 14 的现有正式归档只含较小面板。 [原 50k 固定求解器归档](../../results/fm-midpoint-frontier-results.zip)
+
+路线 1 的 512 张检查点 FID 为 **62.233**，1,024 张检查点为 **36.820**。样本数变化会改变 FID 的估计，完整 50k 得分以运行结束后的输出为准。 [512 张检查点](rk-followup/rk2_full_checkpoint_512.csv) · [1,024 张检查点](rk-followup/rk2_full_checkpoint_1024.csv) · [完整评测配置](rk-followup/rk2_full_config.json)
+
+```bash
+python src/matched_rk_followup.py rk2-50k --out runs/matched-rk2-50k \
+  --prior runs/matched-ab-comparison --no-download
+```
+
+补充对照复用图表里的 256 个噪声。取旧搜索中表现最好的两段 RK3（分界点 0.5）、原 50k 胜出的五次 RK3+RK2，以及初筛最好的 RK2+Euler+RK2。三条配置从此前归档中固定。终点 RMS 在其中前 16 个噪声上使用 32 步 RK4 参考计算，并与基线的同一子集比较。
+
+```bash
+python src/matched_rk_followup.py paired-controls --out runs/matched-rk-controls \
+  --no-download --threads 4
+```
+
+| 方案 | NFE | FID（同一批 256 张） | 终点 RMS（同一批前 16 张） |
+|---|---:|---:|---:|
+| RK2，路线 1 | 6 | **96.644** | 0.09026 |
+| AB3，路线 14 | 6 | 98.458 | **0.08318** |
+| 两段 RK3 | 6 | 99.378 | 0.10253 |
+| RK3 + RK2 | 5 | **98.297** | 0.10158 |
+| AB3，去掉最后一次查询 | 5 | 101.047 | **0.08474** |
+| RK2 + Euler + RK2 | 5 | 101.481 | 0.10264 |
+
+在本轮三种五次方案中，RK3 + RK2 的 FID 最低，比 AB3-5 低 **2.751**，两个 128 张子面板均领先。它距六次 RK2 的差距是 **1.653**。如果看终点 RMS，AB3-5 比 RK3 + RK2 低 **16.6%**，16 个样本中有 13 个更接近参考解。两段 RK3 的两项指标都落后于路线 1 的 RK2，结果对应这里冻结的时间表。 [补充对照 FID 明细](rk-followup/paired_controls_fid.csv) · [逐样本 RMS](rk-followup/paired_controls_rms.csv) · [求解器与噪声配置](rk-followup/paired_controls_config.json)

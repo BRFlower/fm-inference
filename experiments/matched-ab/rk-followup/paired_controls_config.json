@@ -1,0 +1,97 @@
+{
+  "version": "matched-rk-followup-v1",
+  "suite": "paired-controls",
+  "methods": [
+    {
+      "name": "RK3-6",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 6,
+      "grid": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "orders": [
+        3,
+        3
+      ],
+      "coefficients": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "RK3+RK2-5",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 5,
+      "grid": [
+        0.0,
+        0.46310000000000007,
+        1.0
+      ],
+      "orders": [
+        3,
+        2
+      ],
+      "coefficients": [
+        0.0,
+        0.825
+      ]
+    },
+    {
+      "name": "RK2+Euler+RK2-5",
+      "kind": "static",
+      "solver": "mixed_rk",
+      "nfe": 5,
+      "grid": [
+        0.0,
+        0.3333333333333333,
+        0.6666666666666666,
+        1.0
+      ],
+      "orders": [
+        2,
+        1,
+        2
+      ],
+      "coefficients": [
+        0.5,
+        0.0,
+        0.825
+      ]
+    }
+  ],
+  "samples": 256,
+  "rms_samples": 16,
+  "batch": 8,
+  "threads": 4,
+  "device": "cpu",
+  "torch": "2.5.1",
+  "noise_seed": 202781,
+  "reference_steps": 32,
+  "checkpoint": {
+    "model": "otcfm",
+    "checkpoint_url": "https://github.com/atong01/conditional-flow-matching/releases/download/1.0.4/otcfm_cifar10_weights_step_400000.pt",
+    "checkpoint_sha256": "0b611e0707f75a336d22a6bec1fbafb9597f0a7966d9071ecfc293ecd0575534",
+    "parameters": 35746307
+  },
+  "protocol": {
+    "metric": "FID",
+    "clean_fid_version": "0.1.35",
+    "mode": "legacy_tensorflow",
+    "dataset": "cifar10",
+    "split": "train",
+    "resolution": 32,
+    "feature_dim": 2048,
+    "pixel_conversion": "clip(x*127.5+128,0,255).uint8; identical to TorchCFM official evaluation",
+    "distance_impl": "symmetric PSD eigendecomposition of Gaussian Frechet distance with unbiased sample covariance",
+    "weights_url": "https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/inception-2015-12-05.pt",
+    "stats_url": "https://www.cs.cmu.edu/~clean-fid/stats/cifar10_legacy_tensorflow_train_32.npz",
+    "weights_sha256": "f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4",
+    "stats_sha256": "8e2ddeabe3515e74058f52218e93f0c87adb935cd1352f4cff883bac0c4eaa9a",
+    "stats_source": "official_cleanfid_reference"
+  },
+  "baseline_sha256": "7fa05c2a0dd2dd269671a793858141dc1bde7ee191cc9bd4a8725891c82c74fb"
+}
