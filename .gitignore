@@ -3,3 +3,5 @@ __pycache__/
 /runs/matched-ab-comparison/
 /runs/matched-rk-controls/
 /runs/matched-rk2-50k/
+/runs/rk-smoke/
+/runs/rk-audit/

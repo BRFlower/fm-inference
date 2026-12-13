@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="402" viewBox="0 0 860 402">
+<title>OT-CFM on CIFAR-10: two runs of 50,000 samples per solver</title>
+<rect width="860" height="402" fill="#fbfcfe"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#203350">
+<text x="34" y="33" font-size="19" font-weight="bold">FID-50K vs. generation time</text>
+<text x="826" y="33" text-anchor="end">Lower left is better</text>
+<path d="M72 315 H818" stroke="#d8e1ed"/>
+<text x="57" y="320" text-anchor="end">8</text>
+<path d="M72 251 H818" stroke="#d8e1ed"/>
+<text x="57" y="256" text-anchor="end">12</text>
+<path d="M72 187 H818" stroke="#d8e1ed"/>
+<text x="57" y="192" text-anchor="end">16</text>
+<path d="M72 123 H818" stroke="#d8e1ed"/>
+<text x="57" y="128" text-anchor="end">20</text>
+<path d="M72 59 H818" stroke="#d8e1ed"/>
+<text x="57" y="64" text-anchor="end">24</text>
+<text x="177.99999999999994" y="349" text-anchor="middle">6.6</text>
+<text x="322.99999999999994" y="349" text-anchor="middle">7.1</text>
+<text x="467.99999999999994" y="349" text-anchor="middle">7.6</text>
+<text x="613.0" y="349" text-anchor="middle">8.1</text>
+<text x="758.0" y="349" text-anchor="middle">8.6</text>
+<text x="445" y="383" text-anchor="middle">Generation time (ms / image, H100)</text>
+<circle cx="234.21" cy="79.83" r="5" fill="#166384"/>
+<path d="M234.21 79.83 l-17 0" stroke="#166384"/>
+<text x="212.21" y="84.83" text-anchor="end" fill="#166384">Euler · 5</text>
+<circle cx="636.28" cy="146.84" r="5" fill="#166384"/>
+<path d="M636.28 146.84 l17 0" stroke="#166384"/>
+<text x="658.28" y="151.84" text-anchor="start" fill="#166384">Euler · 6</text>
+<circle cx="252.04" cy="279.26" r="5" fill="#b5450e"/>
+<path d="M252.04 279.26 l-17 0" stroke="#b5450e"/>
+<text x="230.04" y="284.26" text-anchor="end" fill="#b5450e">RK3 + RK2 · 5</text>
+<circle cx="647.39" cy="302.67" r="5" fill="#166384"/>
+<path d="M647.39 302.67 l17 -18" stroke="#166384"/>
+<text x="669.39" y="289.67" text-anchor="start" fill="#166384">RK2 route 1 · 6</text>
+<circle cx="636.76" cy="260.09" r="5" fill="#166384"/>
+<path d="M636.76 260.09 l17 -5" stroke="#166384"/>
+<text x="658.76" y="260.09" text-anchor="start" fill="#166384">Midpoint · 6</text>
+<circle cx="632.60" cy="306.15" r="5" fill="#166384"/>
+<path d="M632.60 306.15 l17 6" stroke="#166384"/>
+<text x="654.60" y="317.15" text-anchor="start" fill="#166384">Tuned RK2 · 6</text>
+</g></svg>
