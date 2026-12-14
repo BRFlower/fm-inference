@@ -2,6 +2,8 @@
 
 [返回首页](../README.md) · [复现指南](reproduction.md) · [方法与推导](methods.md)
 
+**最新汇报请看[双种子消融与动态选择](briefing.md)**。下文按历史实验分别记录，旧表与最新实验有重叠。最新原始归档为 [Lab](../results/fm-lab-results.zip) 和 [v8.8](../results/fm-adaptive-v8.8-results.zip)。
+
 ## 01 固定求解器对照
 
 [六组结果](../results/tables/solvers.csv) · [配对计时](../results/tables/paired.csv) · [原始归档](../results/fm-rk-audit-results.zip)
@@ -26,7 +28,7 @@
 
 节点值按四位小数展示，精确配置见主表归档中的 `solvers.json`。RK32 先用三次速度评估做 Bogacki–Shampine 三阶更新，再用两次评估做二阶更新。无在线选择器。分界点决定在哪结束第一段，阶段系数决定在第二段哪里查询速度。
 
-在搜索归档的 `fixed_5_search/selection.json` 中，固定系数 0.825 后，分界点从 0.5 换到 0.4631，4,096 张选参 FID 从 16.2345 降至 16.1530。该面板参与选参，独立 50k 消融仍待完成。
+在搜索归档的 `fixed_5_search/selection.json` 中，固定系数 0.825 后，分界点从 0.5 换到 0.4631，4,096 张选参 FID 从 16.2345 降至 16.1530。该面板参与选参，后续两轮 50k 消融中，等分的平均 FID 为 10.172，优于原分界点的 10.234。
 
 [阶段点研究](../experiments/stage-points/README.md)关注积分误差。AB3 在部分小样本实验中更接近高精度参考轨迹，但 256 张 FID 与终点 RMS 的排序不同。256 张 FID 只用于同批筛选。
 
@@ -50,7 +52,7 @@
 
 `static` 固定路线并随机分配预算，`budget` 启用预算预测，`dual` 启用两条分支的路线选择，`joint` 同时启用两项。名称中的 1 或 2 表示共享前缀的调用次数。应在相同前缀和相同预算下比较。
 
-平均 5.5 NFE、共享一次调用时，上述四种策略两轮平均 FID 为 8.778、8.804、9.520、9.746。新策略发生退化。独立的纯五次动态路线仍需验证。
+平均 5.5 NFE、共享一次调用时，上述四种策略两轮平均 FID 为 8.778、8.804、9.520、9.746。新策略发生退化。后续纯五次动态选路已完成，详见[汇报](briefing.md)。
 
 Oracle 可见未来输出，并在同一批 4,096 个样本上搜索分配。预算优化有效，但部分联合搜索未找到改善。该结果受样本内优化和搜索算法限制，不能用作部署性能或严格上界。
 
@@ -64,4 +66,4 @@ Oracle 可见未来输出，并在同一批 4,096 个样本上搜索分配。预
 | [v8.3](../results/fm-midpoint-budget-router-results.zip) | 预算分配初筛，未通过质量筛选 |
 | [v8.4](../results/fm-midpoint-hybrid-mixture-results.zip) / [v8.6](../results/fm-midpoint-context-mixture-results.zip) | 旧路由混合、联合分布校准和分组计时 |
 | [v8.7](../results/fm-adaptive-v8.7-results.zip) | 动态预算、双分支消融、Oracle |
-| [RK Audit](../results/fm-rk-audit-results.zip) | 首页双种子评测、精确配置和配对原始计时 |
+| [RK Audit](../results/fm-rk-audit-results.zip) | 早期双种子评测、精确配置和配对原始计时 |

@@ -74,6 +74,23 @@ def route_prefix(field,x,t1,chunk,needs_signals=True):
     return x,k1,torch.cat((signals,extra),dim=1)
 
 
+def context_signals(x,k1,t1,base):
+    """More spatial information from the three already-computed prefix velocities."""
+    image=x.reshape(-1,3,32,32)
+    motion=((1-t1)*k1).reshape_as(image)
+    endpoint=image+motion
+    columns=[base]
+    for a in (image,motion,endpoint):
+        columns.extend((a.mean((2,3)),a.square().mean((2,3)).sqrt(),
+                        a.abs().mean((2,3)),(a.abs()>1).float().mean((2,3)),
+                        (a[:,:,1:,:]-a[:,:,:-1,:]).square().mean((2,3)).sqrt(),
+                        (a[:,:,:,1:]-a[:,:,:,:-1]).square().mean((2,3)).sqrt(),
+                        F.avg_pool2d(a,8).flatten(1),
+                        F.avg_pool2d(a.square(),16).flatten(1)))
+    columns.append((image*motion).mean((2,3)))
+    return torch.cat(columns,dim=1)
+
+
 @torch.inference_mode()
 def finish_route(field,x,k1,t1,parameters,chunk):
     """Three remaining field evaluations, with individual time labels in each batch."""
@@ -215,7 +232,11 @@ def route_indices(method,signals):
         mu=torch.as_tensor(method['mean'],device=device,dtype=torch.float64)
         std=torch.as_tensor(method['std'],device=device,dtype=torch.float64)
         weight=torch.as_tensor(method['weight'],device=device,dtype=torch.float64)
-        logits=((observed-mu)/std).clamp(-4,4)@weight+bias
+        design=((observed-mu)/std).clamp(-4,4)
+        if method.get('quadratic_pairs'):
+            pairs=torch.as_tensor(method['quadratic_pairs'],device=device,dtype=torch.long)
+            design=torch.cat((design,design[:,pairs[:,0]]*design[:,pairs[:,1]]),dim=1)
+        logits=design@weight+bias
     if method['assignment']=='argmax':
         index=logits.argmax(dim=1)
     else:
@@ -291,6 +312,8 @@ def routed_sample(field,x,method,chunk,return_indices=False):
         return drift_sampler(field,x,method['legacy'],chunk),None
     need_signals=method['kind'] not in ('fixed','mixture')
     x,k1,signals=route_prefix(field,x,method['t1'],chunk,need_signals)
+    if need_signals and method.get('feature_mode')=='context':
+        signals=context_signals(x,k1,method['t1'],signals)
     chosen=route_indices(method,signals if need_signals else x[:,:1])
     parameters=torch.as_tensor(ROUTES,device=x.device,dtype=x.dtype)[chosen]
     return finish_route(field,x,k1,method['t1'],parameters,chunk),chosen

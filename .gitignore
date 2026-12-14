@@ -5,3 +5,5 @@ __pycache__/
 /runs/matched-rk2-50k/
 /runs/rk-smoke/
 /runs/rk-audit/
+/runs/lab*/
+/runs/budget*/
