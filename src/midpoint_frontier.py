@@ -79,10 +79,10 @@ def previous_inputs(baseline,router):
 
 
 @torch.inference_mode()
-def sample_fixed(field,x,method,chunk):
-    for t,end,order,c in zip(method['grid'][:-1],method['grid'][1:],method['orders'],method['coefficients']):
+def sample_fixed(field,x,method,chunk,initial_velocity=None):
+    for index,(t,end,order,c) in enumerate(zip(method['grid'][:-1],method['grid'][1:],method['orders'],method['coefficients'])):
         h=end-t
-        k1=velocity(field,x,t,chunk)
+        k1=initial_velocity if index==0 and initial_velocity is not None else velocity(field,x,t,chunk)
         if order==1:
             x=x+h*k1
         elif order==2:

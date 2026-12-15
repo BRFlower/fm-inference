@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+<rect width="1280" height="640" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="67" font-size="40" fill="#142F49" text-anchor="start">末段 RK2 的采样位置影响最大</text>
+<text x="48" y="139" font-size="30" fill="#136C75" text-anchor="start">5 NFE   /   RK3 → RK2</text>
+<text x="48" y="201" font-size="26" fill="#142F49" text-anchor="start">等分时间，标准中点</text>
+<text x="590" y="201" font-size="28" fill="#142F49" text-anchor="end">14.347</text>
+<rect x="48" y="215" width="524.24" height="19" rx="4" fill="#7393B1"/>
+<text x="48" y="293" font-size="26" fill="#142F49" text-anchor="start">只改分界点</text>
+<text x="590" y="293" font-size="28" fill="#142F49" text-anchor="end">14.833</text>
+<rect x="48" y="307" width="542.00" height="19" rx="4" fill="#7393B1"/>
+<text x="48" y="385" font-size="26" fill="#142F49" text-anchor="start">只改末段系数</text>
+<text x="590" y="385" font-size="28" fill="#142F49" text-anchor="end">10.172</text>
+<rect x="48" y="399" width="371.67" height="19" rx="4" fill="#087E77"/>
+<text x="48" y="477" font-size="26" fill="#142F49" text-anchor="start">同时改两项</text>
+<text x="590" y="477" font-size="28" fill="#142F49" text-anchor="end">10.234</text>
+<rect x="48" y="491" width="373.95" height="19" rx="4" fill="#7393B1"/>
+<text x="658" y="139" font-size="30" fill="#136C75" text-anchor="start">6 NFE   /   RK2 × 3</text>
+<text x="658" y="201" font-size="26" fill="#142F49" text-anchor="start">等分时间，标准中点</text>
+<text x="1200" y="201" font-size="28" fill="#142F49" text-anchor="end">11.432</text>
+<rect x="658" y="215" width="542.00" height="19" rx="4" fill="#7393B1"/>
+<text x="658" y="293" font-size="26" fill="#142F49" text-anchor="start">只改时间网格</text>
+<text x="1200" y="293" font-size="28" fill="#142F49" text-anchor="end">9.945</text>
+<rect x="658" y="307" width="471.51" height="19" rx="4" fill="#7393B1"/>
+<text x="658" y="385" font-size="26" fill="#142F49" text-anchor="start">只改末段系数</text>
+<text x="1200" y="385" font-size="28" fill="#142F49" text-anchor="end">8.687</text>
+<rect x="658" y="399" width="411.87" height="19" rx="4" fill="#7393B1"/>
+<text x="658" y="477" font-size="26" fill="#142F49" text-anchor="start">同时改两项</text>
+<text x="1200" y="477" font-size="28" fill="#142F49" text-anchor="end">8.553</text>
+<rect x="658" y="491" width="405.50" height="19" rx="4" fill="#087E77"/>
+<text x="48" y="591" font-size="22" fill="#425D75" text-anchor="start">FID ↓    每个种子 50,000 张，取两轮均值。各栏从零起，按栏内最大值缩放，绿色标出栏内最低值。</text>
+</g></svg>

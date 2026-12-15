@@ -4,7 +4,33 @@
 
 所有命令从仓库根目录执行。原始归档保存在 `results/`，新运行写入 `runs/`。仓库根目录的 `fm-midpoint-crossbudget-smoke/` 是历史合成测试，不能作为正式图像结果。
 
-## 1. 离线核对数字
+## 当前汇报实验
+
+```bash
+python src/export_lab.py --check
+```
+
+不加 --check 可从正式归档重新导出 CSV、两张 SVG 和原始样图。程序从逐种子 JSON 校验 24 组主实验和 23 组预算实验的均值，从逐轮耗时复算 15 组配对中位数。原始数据见 [Lab](../results/fm-lab-results.zip) 与 [v8.8](../results/fm-adaptive-v8.8-results.zip)。
+
+安装下方 GPU 环境依赖后，可分别执行以下命令。check 仅核验上游归档，smoke 用合成场跑通流程，run 才生成正式结果。首次正式运行需联网下载模型与统计文件或准备好缓存。
+
+```bash
+python src/lab.py check --baseline results/fm-v4-results.zip --context results/fm-midpoint-context-mixture-results.zip
+python src/lab.py smoke --out runs/lab-smoke
+python src/lab.py run --baseline results/fm-v4-results.zip --context results/fm-midpoint-context-mixture-results.zip --out runs/lab --no-reuse
+```
+
+主实验先写 core-only.zip（20 组），再拟合五次路由。等待 runs/lab/fm-lab-results.zip 中 status.json 的 stage 为 complete_full 且 smoke 为 false。--no-reuse 跳过外部旧缓存，同一目录仍会续跑已完成单元。需全新运行时换输出目录。原实验复用项见 reused.json，完整重跑的时间和个别数值可能浮动。
+
+独立的预算分配实验可按需运行，耗时较长。
+
+```bash
+python src/adaptive88.py check --baseline results/fm-v4-results.zip --context results/fm-midpoint-context-mixture-results.zip
+python src/adaptive88.py smoke --out runs/budget-smoke
+python src/adaptive88.py run --baseline results/fm-v4-results.zip --context results/fm-midpoint-context-mixture-results.zip --out runs/budget --no-reuse
+```
+
+## 1. 离线核对历史数字
 
 使用 Python 3.11，无需 GPU 或网络。
 
@@ -23,7 +49,7 @@ python src/rk_audit.py smoke --device cpu
 
 默认输出到 `runs/rk-smoke/`。该流程使用合成速度场及特征，仅检查调用次数、生成、指标和计时流程。
 
-## 3. 重跑首页六组实验
+## 3. 重跑历史 RK Audit 六组实验
 
 推荐环境为单张 H100、Python 3.11、PyTorch 2.6.0+cu124、FP32。首次运行需要下载公开的 TorchCFM 模型与 FID 资源。使用 `--no-download` 可要求所有资源已在本地。
 
@@ -41,4 +67,4 @@ python src/rk_audit.py run --device cuda --out runs/rk-audit
 
 - [原有运行命令](methods.md#cifar-10-推理实验的运行与数据)覆盖逐样本 RK2 路由、固定求解器搜索和跨预算混合。
 - [AB 实验](../experiments/matched-ab/README.md)和[阶段点实验](../experiments/stage-points/README.md)沿用各自的命令。
-- v8.3、v8.4、v8.6、v8.7 在本仓库提供原始结果与配置。当前离线工具可以核查表格，未包含这几版的完整训练和评测入口。
+- v8.3、v8.4、v8.6、v8.7 在本仓库提供原始结果与配置。当前离线工具可以核查表格，本次也补入了主实验依赖的上游模块，历史版本未逐个重跑。

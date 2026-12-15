@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+<rect width="1280" height="640" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="67" font-size="40" fill="#142F49" text-anchor="start">相同调用次数下，按样本选择路径能否改善 FID？</text>
+<text x="48" y="139" font-size="30" fill="#136C75" text-anchor="start">5 NFE   /   分界点固定为 0.4631</text>
+<text x="48" y="201" font-size="26" fill="#142F49" text-anchor="start">固定系数</text>
+<text x="590" y="201" font-size="28" fill="#142F49" text-anchor="end">10.234</text>
+<rect x="48" y="215" width="542.00" height="19" rx="4" fill="#7393B1"/>
+<text x="48" y="293" font-size="26" fill="#142F49" text-anchor="start">全局混合</text>
+<text x="590" y="293" font-size="28" fill="#142F49" text-anchor="end">10.052</text>
+<rect x="48" y="307" width="532.34" height="19" rx="4" fill="#7393B1"/>
+<text x="48" y="385" font-size="26" fill="#142F49" text-anchor="start">批内错位</text>
+<text x="590" y="385" font-size="28" fill="#142F49" text-anchor="end">10.044</text>
+<rect x="48" y="399" width="531.92" height="19" rx="4" fill="#7393B1"/>
+<text x="48" y="477" font-size="26" fill="#142F49" text-anchor="start">动态选择</text>
+<text x="590" y="477" font-size="28" fill="#142F49" text-anchor="end">10.001</text>
+<rect x="48" y="491" width="529.67" height="19" rx="4" fill="#087E77"/>
+<text x="658" y="139" font-size="30" fill="#136C75" text-anchor="start">6 NFE   /   选择后两段路径</text>
+<text x="658" y="201" font-size="26" fill="#142F49" text-anchor="start">调优固定 RK2</text>
+<text x="1200" y="201" font-size="28" fill="#142F49" text-anchor="end">8.553</text>
+<rect x="658" y="215" width="542.00" height="19" rx="4" fill="#7393B1"/>
+<text x="658" y="293" font-size="26" fill="#142F49" text-anchor="start">批内错位</text>
+<text x="1200" y="293" font-size="28" fill="#142F49" text-anchor="end">8.416</text>
+<rect x="658" y="307" width="533.35" height="19" rx="4" fill="#7393B1"/>
+<text x="658" y="385" font-size="26" fill="#142F49" text-anchor="start">动态选择</text>
+<text x="1200" y="385" font-size="28" fill="#142F49" text-anchor="end">8.268</text>
+<rect x="658" y="399" width="523.94" height="19" rx="4" fill="#087E77"/>
+<text x="48" y="591" font-size="22" fill="#425D75" text-anchor="start">FID ↓    两轮均值。各栏从零起，独立缩放。相对批内错位，动态选择在 5 / 6 NFE 下分别降低 0.043 / 0.149。</text>
+</g></svg>
